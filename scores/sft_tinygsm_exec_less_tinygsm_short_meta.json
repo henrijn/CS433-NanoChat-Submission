@@ -1,0 +1,33 @@
+{
+  "name": "sft_tinygsm_exec_less_tinygsm_short",
+  "source": "tinygsm_exec",
+  "anchor": "tinygsm_short",
+  "model": "sft:anchor_2s_d8",
+  "total_rows": 200500,
+  "tokens_scored": 48196632,
+  "data_flops": 1.4554957962492288e+16,
+  "tiers": {
+    "p75": {
+      "threshold": -0.07804889976978302,
+      "rows": 150375
+    },
+    "p50": {
+      "threshold": 0.01011049933731556,
+      "rows": 100250
+    },
+    "p30": {
+      "threshold": 0.0846886932849884,
+      "rows": 60150
+    },
+    "p20": {
+      "threshold": 0.13686028122901917,
+      "rows": 40100
+    },
+    "p10": {
+      "threshold": 0.2205146849155426,
+      "rows": 20050
+    }
+  },
+  "elapsed_sec": 607.6,
+  "repo_copy": "Rows with less_score >= the p50 threshold only (100,250 of 200,500): every source of our recipe selects at p50 or stricter, so the selection is identical. data_flops is the cost of scoring all rows."
+}

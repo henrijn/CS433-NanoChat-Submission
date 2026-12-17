@@ -1,0 +1,75 @@
+{
+  "name": "finemath64_clean_glide9b",
+  "model": "/scratch/jouneau/GLiDE-9B",
+  "domain": "math",
+  "total_docs": 5955577,
+  "total_est_tokens_M": 5437.6,
+  "mean_score": 2.0861,
+  "std_score": 0.9474,
+  "input_tokens_scored": 6031375358,
+  "data_flops": 8.3510423206868e+19,
+  "elapsed_sec": 0.0,
+  "tiers": {
+    "p80": {
+      "threshold": 1.2324469089508057,
+      "docs": 4764462,
+      "est_tokens_M": 4048.2
+    },
+    "p75": {
+      "threshold": 1.333938717842102,
+      "docs": 4466683,
+      "est_tokens_M": 3724.6
+    },
+    "p65": {
+      "threshold": 1.5603886842727661,
+      "docs": 3871125,
+      "est_tokens_M": 3071.5
+    },
+    "p50": {
+      "threshold": 1.9039005041122437,
+      "docs": 2977788,
+      "est_tokens_M": 2145.0
+    },
+    "p35": {
+      "threshold": 2.3337295055389404,
+      "docs": 2084452,
+      "est_tokens_M": 1356.9
+    },
+    "p25": {
+      "threshold": 2.8170175552368164,
+      "docs": 1488894,
+      "est_tokens_M": 860.6
+    },
+    "p20": {
+      "threshold": 3.0403146743774414,
+      "docs": 1191115,
+      "est_tokens_M": 630.0
+    },
+    "p15": {
+      "threshold": 3.263638973236084,
+      "docs": 893337,
+      "est_tokens_M": 425.9
+    },
+    "p12": {
+      "threshold": 3.4151997566223145,
+      "docs": 714669,
+      "est_tokens_M": 321.2
+    },
+    "p10": {
+      "threshold": 3.5233113765716553,
+      "docs": 595558,
+      "est_tokens_M": 258.3
+    },
+    "p8": {
+      "threshold": 3.6352694034576416,
+      "docs": 476446,
+      "est_tokens_M": 200.5
+    },
+    "p5": {
+      "threshold": 3.8105671405792236,
+      "docs": 297779,
+      "est_tokens_M": 121.4
+    }
+  },
+  "repo_copy": "Rows with glide_score >= the p20 threshold only (1,191,115 of 5,955,577): every source of our recipe selects at p20 or stricter, so the selection is identical. data_flops is the cost of scoring all rows."
+}

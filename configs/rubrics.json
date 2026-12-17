@@ -1,0 +1,48 @@
+{
+  "comment": "Principled single-pass 0-5 rubrics for fastino/GLiDE-9B data selection (Rule 4 compliant; zero data/val/ leakage).",
+  "math": {
+    "question_key": "math_quality",
+    "question": {
+      "type": "score",
+      "instructions": "Score how useful this document is for training a language model to solve elementary, middle-school, and early high-school math word problems and multi-step arithmetic/algebra with explicit, decomposed step-by-step calculations.",
+      "criteria": [
+        "0 - Junk or trap: spam, paywalls ('this solution is locked'), SEO percentage/unit calculator templates ('What is X% of Y? Use the calculator below'), forum navigation clutter, broken OCR/LaTeX, or non-English/non-math text.",
+        "1 - Wrong level or no steps: unsolved homework/worksheet question dumps, bare final-answer keys with no reasoning, raw statistics/data tables, or abstract graduate/PhD math (topology, cohomology, measure theory, functional analysis, abstract proofs).",
+        "2 - Low transfer: pure definitions or formula sheets with no worked numerical steps, OR university calculus, linear-algebra, or differential-equation derivations.",
+        "3 - Useful basics: clean elementary-to-high-school math lesson or explanation with brief or partial worked examples, OR short worked arithmetic/fraction/percentage drills.",
+        "4 - Strong worked math: clear, self-contained high-school algebra, geometry, probability, combinatorics, or number-theory worked problems showing explicit step-by-step numerical calculations in clean English.",
+        "5 - Gold target: crystal-clear, self-contained multi-step word problems or pre-algebra/algebra worked solutions (rates, prices, percentages, ratios, fractions, unit conversions, linear equations) that translate everyday English into equations and explicitly show every intermediate arithmetic calculation (e.g., 12 * 4 = 48) leading to the final numerical answer."
+      ]
+    }
+  },
+  "code": {
+    "question_key": "code_quality",
+    "question": {
+      "type": "score",
+      "instructions": "Score how useful this Python 3 file is for training a language model to write short, self-contained pure-Python functions that solve concrete algorithmic, string, list/dict, and mathematical problems.",
+      "criteria": [
+        "0 - Junk or dump: auto-generated code, giant constant/hex/lookup/fixture dumps, license-only files, obfuscated text, or empty/trivial stubs.",
+        "1 - Framework boilerplate: web/GUI/ML/database/cloud framework code (Django, Flask, PyTorch, TensorFlow, Qt, Tkinter, SQL, AWS/boto3), unit-test suites (unittest/pytest), or trivial getters/setters/config classes.",
+        "2 - App glue or I/O: application glue code, CLI argparse wrappers, file/OS/JSON/network I/O scripts, or heavy OOP boilerplate with minimal algorithmic logic.",
+        "3 - Decent utility: clean, readable Python 3 helper functions with real control flow and data-structure logic, though verbose or tied to a larger package/class.",
+        "4 - Strong pure-Python logic: clean, concise, self-contained pure-Python 3 function(s) (using built-ins or stdlib like math, collections, itertools, re, heapq, bisect) solving concrete numerical, string, list, tuple, or dictionary tasks with clear inputs and explicit return values.",
+        "5 - Gold algorithmic target: textbook-grade, concise (5-50 lines), idiomatic pure-Python 3 algorithmic problem/solution (string/list/dict manipulation, sorting, recursion, DP, math/number theory, counting, searching, comprehensions) with crystal-clear logic, inputs, and return values (ideally with a brief docstring/comment)."
+      ]
+    }
+  },
+  "web": {
+    "question_key": "web_quality",
+    "question": {
+      "type": "score",
+      "instructions": "Score how valuable this English text is for training clear everyday reading comprehension, narrative coherence, and logical reasoning (avoiding dry academic jargon and web spam).",
+      "criteria": [
+        "0 - Junk: ads, SEO spam, broken scrape, cookie/menu clutter, or incoherent text.",
+        "1 - Low value: product listings, link directories, clickbait, or fragmented forum snippets.",
+        "2 - Dry jargon: dense legal, bureaucratic, or hyper-specialized academic prose with poor everyday readability.",
+        "3 - Ordinary prose: clean, grammatical English article or web page with moderate clarity.",
+        "4 - Clear narrative/explanation: well-written, coherent everyday English story, explanation, or how-to guide with clear cause-and-effect flow.",
+        "5 - Gold reasoning prose: exceptionally clear, engaging, logically structured English narrative or educational explanation that models careful everyday reasoning."
+      ]
+    }
+  }
+}

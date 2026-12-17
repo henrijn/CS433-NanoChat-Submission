@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+wandb/
+results/
+submission*/
+.env
+.DS_Store
+.pytest_cache/
+logs/
+experiments/wandb_export.json

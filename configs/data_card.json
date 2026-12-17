@@ -1,0 +1,21 @@
+{
+  "team": "TheHenriNanoChatTeam (Henri Jouneau, Vadim Elguedj, Gustave Charles)",
+  "sources": [
+    {"name": "fineweb_clean", "how_used": "pretraining: 25% of the stage-1 tokens and 10% of the stage-2 tokens (~21% of all pretraining tokens), seen about once"},
+    {"name": "finemath64_glide_p20", "how_used": "pretraining stage 1: 30% of the tokens (~22% of all pretraining tokens), repeated ~3 times"},
+    {"name": "codeparrot_clean", "how_used": "pretraining stage 1: 45% of the tokens (~34% of all pretraining tokens), repeated ~4 times"},
+    {"name": "finemath64_glide_p10", "how_used": "pretraining stage 2 (LR decay): 50% of the tokens (~12.5% of all pretraining tokens), repeated ~2 times"},
+    {"name": "codeparrot_algo", "how_used": "pretraining stage 2 (LR decay): 40% of the tokens (~10% of all pretraining tokens), repeated ~5 times"},
+    {"name": "tinygsm_nofd", "how_used": "SFT stage 1 (420 steps over the shuffled mixture tinygsm_nofd:1, metamathqa_small50:1, magicoder_purepy:1, gsm8k:1, mbpp:2, smoltalk:0.05)"},
+    {"name": "metamathqa_small50", "how_used": "SFT stage 1 (concise MetaMathQA solutions whose question and solution contain no number above 50, so multi-digit arithmetic is only ever shown with the calculator, in GSM8K)"},
+    {"name": "magicoder_purepy", "how_used": "SFT stage 1 (1 epoch weight) and SFT stage 2 (first 25%)"},
+    {"name": "smoltalk", "how_used": "SFT stage 1 (first 5%), to keep the chat format"},
+    {"name": "gsm8k", "how_used": "SFT stage 1 (1 epoch weight) and SFT stage 2 (2 epochs); RL: the fixed math problems (5M math tokens)"},
+    {"name": "mbpp", "how_used": "SFT stage 1 (2 epochs weight) and SFT stage 2 (10 epochs); RL: part of the fixed code problems (12M code tokens, with tinygsm)"},
+    {"name": "tinygsm_less_p50_nofd", "how_used": "SFT stage 2 (first 15%)"},
+    {"name": "neg_mm", "how_used": "SFT stage 2 (20 epochs of a small set: MetaMathQA problems with a negative answer)"},
+    {"name": "neg_gsm", "how_used": "SFT stage 2 (20 epochs of a small set: GSM8K-train problems with a negative answer)"},
+    {"name": "tinygsm", "how_used": "RL only: the fixed code problems in the python_math format (50K problems of the first shard; 12M code tokens, with mbpp)"}
+  ],
+  "notes": "Selection only: every document is an unmodified row of a catalog dataset (no generated or rewritten text), built with scripts/prepare_data.py (dedup and decontamination against the evaluation suite). Filters: my_filters.py (FineWeb language score, URL hygiene and near-dedup; FineMath cleaning; CodeParrot Python-3 cleaning and an AST filter for self-contained algorithmic code; MetaMathQA concise answers; Magicoder pure-Python functions), fix_filters.py (TinyGSM programs that run, under a deterministic execution limit, and return a number, without integer division '//', which breaks fractional answers; MetaMathQA rows with no number above 50), neg_filters.py (problems whose reference answer is negative). Model-based selection (C_data): FineMath scored by the open model fastino/GLiDE-9B on all 64 shards (top 20% for stage 1, top 10% for stage 2; 8.35e19 FLOPs, declared on finemath64_glide_p20); TinyGSM ranked by LESS gradient similarity to GSM8K/TinyGSM-style targets with a d8 anchor model (top 50%; 1.46e16 FLOPs of scoring, declared on tinygsm_less_p50_nofd). The score tables are in scores/ (rows at or above the thresholds used). RL uses the fixed RL problems (5M math and 12M code tokens)."
+}

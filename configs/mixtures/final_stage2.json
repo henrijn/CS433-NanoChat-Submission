@@ -1,0 +1,8 @@
+{
+  "comment": "Pretraining stage 2 (25% of the steps, LR decayed to 0): the best-scored math (GLiDE top 10%) and algorithmic code.",
+  "sources": {
+    "fineweb_clean": 0.1,
+    "finemath64_glide_p10": 0.5,
+    "codeparrot_algo": 0.4
+  }
+}

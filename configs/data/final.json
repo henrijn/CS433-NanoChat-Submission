@@ -1,0 +1,22 @@
+{
+  "comment": "The data of the submitted model, built by runs/experiment.sh (15 sources; fineweb, 4 raw shards, only trains the fixed tokenizer). Filters: my_filters.py, fix_filters.py, neg_filters.py; model-based selection: the score tables in scores/ (C_data declared as data_flops). The entries are identical to those of our experiment configs (branch agent/final-runner), so the fingerprints match the data our experiments used.",
+  "pretrain": {
+    "fineweb": {"registry": "fineweb", "num_shards": 4},
+    "fineweb_clean": {"registry": "fineweb", "num_shards": 6, "filter": "my_filters:fineweb_clean"},
+    "finemath64_glide_p20": {"registry": "finemath", "num_shards": 64, "filter": "my_filters:finemath64_glide_p20", "data_flops": 8.3510423206868e+19, "notes": "All-64-shard GLiDE-9B Top-20% of finemath_clean (~1.4B tok; Stage 1 broad >=3.0 math). data_flops: GLiDE-9B scoring of all 5.96M finemath_clean docs (6.03e9 input tokens x 2 x 6.92e9 active params, scores/finemath64_clean_glide9b_meta.json); shared with finemath64_glide_p10"},
+    "finemath64_glide_p10": {"registry": "finemath", "num_shards": 64, "filter": "my_filters:finemath64_glide_p10", "notes": "All-64-shard GLiDE-9B Top-10% of finemath_clean (~700M tok; Stage 2 gold math). Same GLiDE-9B scores as finemath64_glide_p20, whose data_flops covers them"},
+    "codeparrot_clean": {"registry": "codeparrot", "num_shards": 10, "filter": "my_filters:codeparrot_py3_clean"},
+    "codeparrot_algo": {"registry": "codeparrot", "num_shards": 10, "filter": "my_filters:codeparrot_py3_algo"}
+  },
+  "sft": {
+    "gsm8k": {"registry": "gsm8k"},
+    "mbpp": {"registry": "mbpp"},
+    "smoltalk": {"registry": "smoltalk", "max_docs": 23000},
+    "magicoder_purepy": {"registry": "magicoder", "filter": "my_filters:magicoder_purepy"},
+    "tinygsm_nofd": {"registry": "tinygsm", "filter": "fix_filters:tinygsm_exec_nofd", "notes": "TinyGSM shard 0, programs that run and return a number (deterministic trace-event limit), minus programs using // (X1 error analysis: // on fractional answers)"},
+    "tinygsm_less_p50_nofd": {"registry": "tinygsm", "filter": "fix_filters:tinygsm_less_p50_nofd", "max_docs": 200000, "data_flops": 1.4554957962492288e+16, "notes": "tinygsm_less_p50 (LESS p50 on the gsm8k/tinygsm gradient) with the deterministic execution check, minus programs using //. data_flops: LESS scoring of 200,500 tinygsm_exec rows with the d8 anchor model (scores/sft_tinygsm_exec_less_tinygsm_short_meta.json)"},
+    "metamathqa_small50": {"registry": "metamathqa", "filter": "fix_filters:metamathqa_small50", "notes": "metamathqa_concise rows with no number above 50 in the question or the solution"},
+    "neg_mm": {"registry": "metamathqa", "filter": "neg_filters:negative_answer", "val_fraction": 0.01, "notes": "MetaMathQA (GSM subset) responses whose final answer is negative (~77): the only catalog examples of a minus sign after ####"},
+    "neg_gsm": {"registry": "gsm8k", "filter": "neg_filters:negative_answer", "val_fraction": 0.01, "notes": "GSM8K train problems whose final answer is negative (3)"}
+  }
+}

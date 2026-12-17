@@ -1,0 +1,8 @@
+{
+  "comment": "Pretraining stage 1 (75% of the steps, constant LR): token proportions of the built sources.",
+  "sources": {
+    "fineweb_clean": 0.25,
+    "finemath64_glide_p20": 0.3,
+    "codeparrot_clean": 0.45
+  }
+}
